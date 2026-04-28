@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cofre</title>
+   
+</head>
+<body>
+<input type="password" id="senha" placeholder="Senha">
+<button id="enviar" onclick="enviar()"><strong>Enviar </strong></button>
+<div id="mensagem"></div>
+</body>
+<script>
+  const senha = document.getElementById('senha')
+  const mensagem = document.getElementById('mensagem')
+
+  let loginSenha = "1234"
+
+function enviar(){
+
+  let senhaValidado = senha.value.replaceAll(' ', '')
+
+
+  // validacao EMAIL
+  if (senhaValidado.trim() == "" || !senhaValidado.includes("1234")) {
+    mensagem.innerHTML = "digite uma senha"
+    return;
+  }
+
+  // Validacao senha
+  if (senha.value.length < 4) {
+    mensagem.innerHTML = "senha invalida!"
+    return;
+  }
+
+  // valida login
+  if (senha.value.trim() !== loginSenha) {
+    mensagem.innerHTML = "<strong> Senha incorreta</strong>"
+    return;
+  }
+
+   if ( senha.value.trim() == loginSenha) {
+    mensagem.innerHTML = "<strong>cofre aberto</strong>"
+    return;
+  }
+}
+</script>
+
+</html>
